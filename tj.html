@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8faebc 0%, #3c7fb3 50%);
+            font-family: "隶书", "LiSu", serif;
+            padding: 20px;
+            line-height: 1.8;
+            color: #2e727d;
+            min-height: 100vh;
+            transition: background 0.5s ease;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 头像区域 */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: rgba(241, 250, 238, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .header-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.1;
+        }
+
+        .header-decoration::before,
+        .header-decoration::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #81a5c7;
+        }
+
+        .header-decoration::before {
+            top: -30px;
+            left: -30px;
+        }
+
+        .header-decoration::after {
+            bottom: -20px;
+            right: -20px;
+        }
+        
+        h1, h2, h3, h4, h5{
+            text-align: center;
+            margin: 30px 0 20px;
+            font-weight: normal;
+            position: relative;
+            padding-bottom: 10px;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #2e5d7d;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #81a5c7;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #387e8e;
+            border-bottom: 2px solid rgba(129, 199, 132, 0.3);
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: #4376a0;
+        }
+        
+        h4 {
+            font-size: 1.6rem;
+            color: #4c90af;
+        }
+        
+        h5 {
+            font-size: 1.5rem;
+            color: #2f8b8b;
+            border-bottom: 2px solid rgba(129, 199, 132, 0.2);
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            text-align: justify;
+            padding: 0 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        ul {
+            list-style-position: inside;
+            margin: 20px 0;
+            padding-left: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        li {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #38838e;
+            position: relative;
+        }
+        
+        li::before {
+            content: '•';
+            position: absolute;
+            left: -15px;
+            color: #81b7c7;
+        }
+        
+        .section {
+            margin: 40px 0;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: rgba(238, 243, 250, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            border-left: 5px solid transparent;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            background-color: rgba(241, 250, 238, 0.9);
+            border-left-color: #81a5c7;
+        }
+
+        /* 装饰元素 */
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(129, 165, 199, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover::before {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(129, 165, 199, 0.2);
+        }
+        
+        /* 游戏展示区样式 */
+        .game-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: rgba(241, 250, 238, 0.7);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease forwards 0.5s;
+            opacity: 0;
+        }
+        
+       
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 15px; 
+            margin: 20px auto;
+            padding: 10px;
+        }
+        
+       
+        .game-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .game-icon:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(129, 165, 199, 0.3);
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+        
+       
+        .game-icon img {
+            width: 100%;
+            max-width: 100px;
+            height: 100px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .game-icon:hover img {
+            border-color: #81a5c7;
+        }
+        
+        
+        .game-icon .img-caption {
+            font-size: 0.9rem;
+            color: #387d8e;
+            margin-top: 8px;
+            text-align: center;
+            word-wrap: break-word; 
+            max-width: 100px;
+            transition: color 0.3s ease;
+        }
+
+        .game-icon:hover .img-caption {
+            color: #2e5d7d;
+            font-weight: bold;
+        }
+        
+        
+        .final-note {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+
+        /* 标签样式 */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background-color: rgba(129, 165, 199, 0.2);
+            color: #2e5d7d;
+            font-size: 0.9rem;
+            margin: 0 5px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background-color: #81a5c7;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tags-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        /* 音频部分样式 */
+        .audio-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: rgba(241, 250, 238, 0.7);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease forwards 0.6s;
+            opacity: 0;
+        }
+
+        .audio-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .audio-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .audio-prompt {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            animation: scaleIn 0.3s ease forwards;
+        }
+
+        @keyframes scaleIn {
+            to { transform: scale(1); }
+        }
+        
+        .audio-prompt button {
+            background-color: #81a5c7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .audio-prompt button:hover {
+            background-color: #2e5d7d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 音乐控制器样式 */
+        .music-controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-btn {
+            background-color: #81a5c7;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            background-color: #2e5d7d;
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 900px) {
+            .games-grid {
+                grid-template-columns: repeat(4, 1fr); 
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container, .game-section, .audio-section {
+                padding: 15px;
+            }
+
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(3, 1fr); 
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            h3, h4, h5{
+                font-size: 1.5rem;
+            }
+            
+            p, li {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+            
+            .game-icon img {
+                max-width: 80px;
+                height: 80px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section, .game-section, .audio-section {
+                padding: 15px;
+                margin: 25px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+<body>
+  
+    <div class="audio-overlay visible">
+        <div class="audio-prompt">
+            <p>点击播放背景音乐goodies</p>
+            <button onclick="startMusic()">开始播放</button>
+        </div>
+    </div>
+     <div class="container">
+        
+        <div class="profile-header">
+            <div class="header-decoration"></div>
+            <img src="21.jpg" alt="个人头像" class="profile-avatar">
+            <h1>个人简介</h1>
+            
+        <div class="section">
+            <p>本人喜欢装b，我是性格温和，经常犯贱又烦人的人。</p>
+            <p>就这样不完美的人，就成为了我。</p>
+            <p>经常喜欢让朋友打我，也会把手放在朋友的嘴上让她们咬我。</p>
+            <p>我很享受我感兴趣的人打我，骂我。</p>
+            <p>我喜欢的人一直没有和我在一起。我也很享受</p>
+            <p>这样让我虐心虐身，爽了</p>
+            <p>因此，经常就会被朋友说是抖m。</p>
+            <p>其实我觉得开学才是真正的性压力，为什么会这样说</p>
+            <p>因为放假了，有人就会觉得我闷骚，上学了我朋友就会说没有看出来你有性欲望</p>
+        </div>
+        
+        <h2>个人兴趣</h2>
+        <div class="section">
+            <p>玩过塔罗牌，现在要玩雷诺曼，还跟视频学习过六爻</p>
+            <p>对音乐感兴趣，在学校钢琴室弹过钢琴，学过拇指琴，弹过吉他。</p>
+            <p>练习过笛子，但不怎么会。</p>
+            <p>我写过小说，之前写了两、三本小说。现在就留下一本</p>
+            <p>我留链接，你们可以去看看。</p>
+            <a href="https://www.kuaidianyuedu.com">快点阅读链接</a>
+            <p>搜索渊风清。一个科幻作品。不要吐槽我，当时我还只是初中生，现在断更了。</p>
+            <p>与这些相比我练时间很久的还是代码。</p>
+            <p>不论是我一开始学习的c语言，还是现在学习的前端。</p>
+            <p>对代码这些语言我都很喜欢</p>
+        </div>
+        
+        <h3>我的高中经历</h3>
+        <div class="section">
+            <li>学习</li>
+            <p>我的学习就像是装b一样。你们知道怎么引起英语老师注意吗？</p>
+            <p>我就在高三引起英语老师注意了，因为我一连四道题全错</p>
+            <p>英语老师就说我记住你了</p>
+            <p>下课后我朋友做题时，说我重开吧</p>
+            <p>我不</p>
+            <p>恭喜我在高二学期期末考试计算机应知考试得了第三名</p>
+            <p>我又一次最装的时候是在高二，我第一个写完应知测试题。得了第一名</p>
+            <p>上数据库课时我朋友不会做题，看题目像中翻译中一样，每个字都认识，可是连起来就看不懂</p>
+            <p>我就帮了她，她下课贴着我说帮了一个大忙。</p>
+            <p>确实老师说数据库的难度仅次于c语言</p>
+            <p>但学数据库上课听讲，认真学的一点都不难。真的就比如我。</p>
+            <p>我还有时候苦恼，我计算机很好，但文化课却不行（除了语文）
+            这让我想起，我初中数学得了9分
+            <br>
+            我身边的朋友都没有这样。连计算机考的不好的同学都没有考过9分。
+            <br>
+            唉！
+            <br>
+            我高一高二，听数学都不想睡觉，高三换数学老师，听他讲课我真的想睡觉。
+            <br>
+            我不行了。我还把数学老师讲课录音，我怕晚上睡不着，就听数学老师讲课。
+            <br>
+            
+            </p>
+            <p>学校老师挺好的经常给我吃东西</p>
+            
+            <li>生活</li>
+            <p>没死在学校里面</p>
+            <p>经常打扮自己，喜欢穿中性，理工，新中式的衣服。</p>
+            <p>喜欢戴手链和耳夹、项链。</p>
+            <p>首饰很多。</p>
+        </div>
+        
+        <h4>未来</h4>
+        <div class="section">
+            <li>考试</li>
+            <p>没想好，要考什么学校,想好了再说</p>
+            
+            <li>工作</li>
+            <p>想要当程序员，就是不知道要去哪里工作</p>
+            <p>我一开始和班主任讨论过，我要找什么工作，我了解了设计软件。</p>
+            <p>我不太行。一点我没有耐心，二点我没有审美。因为我学过ps</p>
+            <p>ps就需要点设计美感，耐心。老师教我们的时候就说过没耐心的就不要做这个</p>
+           <p>工作经验我算有一点</p>
+           <p>我高二想搞钱，我进了接单的工作。我之后也是需要工作经验的。</p>
+           <p>要接单就是听课和考试</p>
+           <p>我过了，就开始接单从开始到现在就赚70到80左右，也没有怎么赚钱</p>
+           <p>不过也只是我的副业</p>
+
+           <li>生活</li>
+            <p>我想去中国大山南北都去玩</p>
+            <p>想去外地上班，赚钱</p>
+            <p>没完，之后继续更</p>
+        </div>
+        
+        
+        <div class="audio-player">
+            <audio id="background-music" loop>
+                <source src="goodies.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+        </div>
+    </div>
+    
+    <div class="game-section">
+       
+    </div>
+    
+    <div class="game-section">
+        <h5>我玩过的游戏</h5>
+        <div class="games-grid">
+            <div class="game-icon">
+                <img src="1.jpg" alt="樱花校园模拟器">
+                <p class="img-caption">樱花校园模拟器</p>
+            </div>
+            <div class="game-icon">
+                <img src="2.jpg" alt="逆转裁判 1">
+                <p class="img-caption">逆转裁判 1</p>
+            </div>
+            <div class="game-icon">
+                <img src="3.jpg" alt="这个座位有人坐吗？">
+                <p class="img-caption">这个座位有人坐吗？</p>
+            </div>
+            <div class="game-icon">
+                <img src="4.jpg" alt="恶魔轮盘">
+                <p class="img-caption">恶魔轮盘</p>
+            </div>
+            <div class="game-icon">
+                <img src="5.jpg" alt="少女都市">
+                <p class="img-caption">少女都市</p>
+            </div>
+            <div class="game-icon">
+                <img src="6.jpg" alt="Arcaea">
+                <p class="img-caption">Arcaea</p>
+            </div>
+            <div class="game-icon">
+                <img src="7.jpg" alt="定制虚拟偶像">
+                <p class="img-caption">定制虚拟偶像</p>
+            </div>
+            <div class="game-icon">
+                <img src="8.jpg" alt="蛋仔派对">
+                <p class="img-caption">蛋仔派对</p>
+            </div>
+            <div class="game-icon">
+                <img src="9.jpg" alt="安迪和莉莉的棺材">
+                <p class="img-caption">安迪和莉莉的棺材</p>
+            </div>
+            <div class="game-icon">
+                <img src="10.jpg" alt="这不是我的邻居">
+                <p class="img-caption">这不是我的邻居</p>
+            </div>
+            <div class="game-icon">
+                <img src="11.jpg" alt="都是人情世故">
+                <p class="img-caption">都是人情世故</p>
+            </div>
+            <div class="game-icon">
+                <img src="12.jpg" alt="恶狼游戏">
+                <p class="img-caption">恶狼游戏</p>
+            </div>
+            <div class="game-icon">
+                <img src="13.jpg" alt="第五人格">
+                <p class="img-caption">第五人格</p>
+            </div>
+            <div class="game-icon">
+                <img src="14.jpg" alt="迷你世界">
+                <p class="img-caption">迷你世界</p>
+            </div>
+            <div class="game-icon">
+                <img src="15.jpg" alt="恐怖之夜">
+                <p class="img-caption">恐怖之夜</p>
+            </div>
+            <div class="game-icon">
+                <img src="16.jpg" alt="三角洲">
+                <p class="img-caption">三角洲</p>
+            </div>
+            <div class="game-icon">
+                <img src="17.jpg" alt="光遇">
+                <p class="img-caption">光遇</p>
+            </div>
+            <div class="game-icon">
+                <img src="18.jpg" alt="电子女孩">
+                <p class="img-caption">电子女孩</p>
+            </div>
+            <div class="game-icon">
+                <img src="19.jpg" alt="拣爱">
+                <p class="img-caption">拣爱</p>
+            </div>
+            <div class="game-icon">
+                <img src="20.jpg" alt="atri">
+                <p class="img-caption">atri</p>
+            </div>
+        </div>
+        <p class="final-note">我还玩过许多游戏，因为我懒的加就算了吧！就让你们看20种游戏。</p>
+    </div>
+  
+
+    <script>
+       
+        function startMusic() {
+            const audio = document.getElementById('background-music');
+            const overlay = document.querySelector('.audio-overlay');
+            
+           
+            overlay.classList.remove('visible');
+            
+            
+            audio.play().then(() => {
+                console.log('音乐播放成功');
+            }).catch(error => {
+                console.log('音乐播放失败，需要用户交互:', error);
+                
+                alert('请点击页面任意位置以开始播放音乐');
+            });
+        }
+        
+       
+        document.addEventListener('DOMContentLoaded', () => {
+           
+            const audio = document.getElementById('background-music');
+            audio.play().catch(() => {
+               
+            });
+            
+            
+            document.addEventListener('click', () => {
+                audio.play().catch(() => {});
+            }, { once: true });
+           
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            
+            document.querySelectorAll('.section, .game-section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+    
